@@ -29,10 +29,12 @@ function pageHeading(): HTMLElement | null {
       margin: 0 auto;
       background: var(--bg);
     }
-    /* On laptops the tabbed app (Shell) and Help (HelpShell) get the whole width; welcome and Run stay narrow. */
+    /* On laptops the tabbed app (Shell), Help (HelpShell) and the case study get the whole width;
+       welcome and Run stay narrow. */
     @media (min-width: 900px) {
       .app:has(app-shell),
-      .app:has(app-help-shell) {
+      .app:has(app-help-shell),
+      .app:has(app-case-study) {
         max-width: none;
       }
     }

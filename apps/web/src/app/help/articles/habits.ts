@@ -466,6 +466,13 @@ export class ReflectAdjust {}
         The help guide puts these ideas in our own words. It doesn't quote or speak for any of these
         authors, and AndThen isn't affiliated with or endorsed by them. Links open on other sites.
       </p>
+      <h2>How AndThen was built</h2>
+      <p>
+        For the story behind the app, from the idea of routine chains to how sync works, see
+        <a routerLink="/case-study">How AndThen was built</a>. The source code is on
+        <a href="https://github.com/jtpoltorak/andthen" target="_blank" rel="noopener">GitHub</a>
+        to read (all rights reserved).
+      </p>
       <p class="muted">
         AndThen is a self-help tool, not medical or mental-health advice. If a habit touches your
         health, check with a professional. See the <a routerLink="/terms">Terms of Use</a>.

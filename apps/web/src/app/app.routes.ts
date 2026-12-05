@@ -37,6 +37,11 @@ export const routes: Routes = [
     loadChildren: () => import('./help/help.routes').then((m) => m.HELP_ROUTES),
   },
   {
+    path: 'case-study',
+    loadComponent: () => import('./case-study/case-study').then((m) => m.CaseStudyPage),
+    title: 'How AndThen was built · AndThen',
+  },
+  {
     path: 'whats-new',
     loadComponent: () => import('./about/whats-new').then((m) => m.WhatsNew),
     title: "What's new · AndThen",
