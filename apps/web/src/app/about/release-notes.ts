@@ -21,6 +21,14 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.45.1',
+    date: '2026-12-05',
+    title: 'Getting ready for Android.',
+    notes: [
+      'Behind the scenes, AndThen is getting ready for its Google Play app. Inside that app, the optional tip link stays out of sight, as Google Play asks.',
+    ],
+  },
+  {
     version: '1.45.0',
     date: '2026-12-05',
     title: 'Free, with an optional tip jar.',

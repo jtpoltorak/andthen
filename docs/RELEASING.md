@@ -36,5 +36,11 @@ check that every article has a route, a body, and only links to articles that ex
 The website shows an optional tip link (Settings → About, the "Is AndThen free?" help article,
 and the case study) when `TIP_JAR_URL` in `apps/web/src/app/about/support.ts` is set. Google Play
 and the App Store don't allow links to outside payments, so build those with the tip link turned
-off. In PowerShell: `$env:ANDTHEN_STORE_BUILD = "1"; npm run build`. In bash:
+off.
+
+The Google Play app is different: it loads the live website, so there's no separate build.
+The site notices it was opened from the Play app (`/?source=play`, or an `android-app://`
+referrer) and hides the tip link there; see `apps/web/src/app/about/play-app.ts` and
+[ANDROID.md](ANDROID.md). For a fully bundled store build (none yet), turn the tip link
+off at build time. In PowerShell: `$env:ANDTHEN_STORE_BUILD = "1"; npm run build`. In bash:
 `ANDTHEN_STORE_BUILD=1 npm run build`.
