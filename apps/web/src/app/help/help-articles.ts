@@ -347,6 +347,15 @@ export const HELP_ARTICLES = [
     minutes: 1,
     related: ['updates', 'where-data'],
   },
+  {
+    slug: 'free',
+    part: 'questions',
+    title: 'Is AndThen free?',
+    summary: 'Yes, all of it. Tips are welcome but never needed.',
+    keywords: 'free cost price pay paid premium subscription ads tip donate support coffee ko-fi',
+    minutes: 1,
+    related: ['where-data', 'contact'],
+  },
 ] as const satisfies readonly HelpArticleInfo[];
 
 export type HelpSlug = (typeof HELP_ARTICLES)[number]['slug'];

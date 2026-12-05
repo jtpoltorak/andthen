@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HelpArticle } from '../help-article';
+import { showTipJar, TIP_JAR_URL } from '../../about/support';
 
 // Part 3: Questions and fixes.
 
@@ -172,3 +173,40 @@ export class NewDevice {}
   `,
 })
 export class ContactHelp {}
+
+@Component({
+  imports: [HelpArticle, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  selector: 'app-help-free',
+  template: `
+    <app-help-article slug="free">
+      <p class="lede">
+        Yes. Every part of AndThen is free: routines, reminders, Progress, backup, sync and the
+        browser extension. There are no ads, and nothing is locked behind a payment.
+      </p>
+      <p>
+        Your habits stay on your device unless you turn on sync, and we never sell or share them.
+        See <a routerLink="/help/where-data">Where is my data?</a> and the
+        <a routerLink="/privacy">Privacy Policy</a>.
+      </p>
+      @if (tipJarUrl) {
+        <h2>Leaving a tip</h2>
+        <p>
+          AndThen is made by one person, and running sync costs a little each month. If the app
+          helps you and you'd like to chip in, you can
+          <a [href]="tipJarUrl" target="_blank" rel="noopener">leave a tip on Ko-fi</a>. It's
+          completely optional. A tip doesn't unlock anything, and the app works the same with or
+          without one.
+        </p>
+      }
+      <p>
+        Telling a friend, or emailing
+        <a href="mailto:hello@andthenhabits.com">hello&#64;andthenhabits.com</a> with what works and
+        what doesn't, helps just as much.
+      </p>
+    </app-help-article>
+  `,
+})
+export class FreeHelp {
+  protected readonly tipJarUrl = showTipJar() ? TIP_JAR_URL : '';
+}
