@@ -38,6 +38,7 @@ const RESULT_TEXT = {
     <nav class="links" aria-label="About AndThen">
       <a routerLink="/help">Help</a>
       <a routerLink="/whats-new">What's new</a>
+      <a routerLink="/case-study">How it was built</a>
       <a routerLink="/privacy">Privacy</a>
       <a routerLink="/terms">Terms of Use</a>
       <a href="/3rdpartylicenses.txt">Open-source licenses</a>

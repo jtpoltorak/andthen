@@ -2,11 +2,11 @@
 
 **Small habits, linked to what you already do.**
 
-[Use it at andthenhabits.com](https://andthenhabits.com) · [Chrome extension](https://chromewebstore.google.com/detail/andthen/hfdjjodlohfjlpnfmfefdmidinbgoold) · [What's new](CHANGELOG.md)
+[Use it at andthenhabits.com](https://andthenhabits.com) · [Chrome extension](https://chromewebstore.google.com/detail/andthen/hfdjjodlohfjlpnfmfefdmidinbgoold) · [Case study](docs/CASE_STUDY.md) · [What's new](CHANGELOG.md)
 
 <p>
-  <img src="docs/images/today-laptop-dark.png" alt="AndThen's Today screen on a laptop in dark mode: a morning routine chained after pouring coffee, with a 'don't miss twice' nudge on the next habit" width="68%">
-  <img src="docs/images/today-phone.png" alt="The same Today screen on a phone in light mode" width="27%">
+  <img src="apps/web/public/images/case-study/today-laptop-dark.png" alt="AndThen's Today screen on a laptop in dark mode: a morning routine chained after pouring coffee, with a 'don't miss twice' nudge on the next habit" width="68%">
+  <img src="apps/web/public/images/case-study/today-phone.png" alt="The same Today screen on a phone in light mode" width="27%">
 </p>
 
 AndThen is a free, low-friction habit app built around **routine chains**. You pick something you already do every day (an anchor, like "after I pour my coffee") and chain a few tiny habits after it. Every habit has a 2-minute version, so a busy day still counts, and one missed day never resets anything. It nudges you not to miss twice instead.
@@ -25,8 +25,8 @@ I'm Jonathan T. Poltorak, a full-stack developer (Angular, Node.js, TypeScript).
 - **Accessible by default.** Color-blind-safe status marks, keyboard support, reduced-motion support, light and dark themes, and an easy-reading font option.
 
 <p>
-  <img src="docs/images/progress-grid.png" alt="Progress grid: each habit as a row of days, with done, 2-minute, skipped and rest-day marks and the current chain length" width="62%">
-  <img src="docs/images/extension-side-panel.png" alt="The AndThen browser extension open in the side panel next to a web page" width="34%">
+  <img src="apps/web/public/images/case-study/progress-grid.png" alt="Progress grid: each habit as a row of days, with done, 2-minute, skipped and rest-day marks and the current chain length" width="62%">
+  <img src="apps/web/public/images/case-study/extension-side-panel.png" alt="The AndThen browser extension open in the side panel next to a web page" width="34%">
 </p>
 
 ## Tech stack

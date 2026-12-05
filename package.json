@@ -1,6 +1,6 @@
 {
   "name": "andthen",
-  "version": "1.43.0",
+  "version": "1.44.0",
   "private": true,
   "description": "Small habits, linked to what you already do.",
   "license": "UNLICENSED",
@@ -22,7 +22,9 @@
     "test:extension": "npm test -w @andthen/extension -- --watch=false",
     "start:api": "npm run dev -w @andthen/api",
     "changelog": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/changelog.mjs",
-    "changelog:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/changelog.mjs --check"
+    "changelog:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/changelog.mjs --check",
+    "case-study": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/case-study.mjs",
+    "case-study:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/case-study.mjs --check"
   },
   "engines": {
     "node": ">=22.22.3"

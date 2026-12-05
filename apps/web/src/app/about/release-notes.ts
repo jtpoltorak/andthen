@@ -21,6 +21,15 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.44.0',
+    date: '2026-12-05',
+    title: 'The story behind AndThen.',
+    notes: [
+      'Curious how AndThen was made? A new page, How AndThen was built, tells the story: the idea behind routine chains, the design choices, and how it works under the hood. Find it in Settings under About, or in Help.',
+      'AndThen’s source code is now open to read on GitHub. It stays all rights reserved.',
+    ],
+  },
+  {
     version: '1.43.0',
     date: '2026-12-05',
     title: 'The browser extension catches up.',
