@@ -16,6 +16,7 @@ import {
   type CheckInKind,
   type PartOfDay,
   type RoutineTemplate,
+  addDays,
   chainsByPartOfDay,
   fromDayKey,
   pickActiveRoutine,
@@ -28,6 +29,9 @@ import { hasSyncConsent } from '../shared/data-consent';
 import { CheckInJournal } from '@web/today/check-in-journal';
 import { DayRing } from '@web/today/day-ring';
 import { WeekPanel } from '@web/today/week-panel';
+import { MissNote } from '@web/today/miss-note';
+import { RoutineIcon } from '@web/shared/routine-icon';
+import { MissTally } from './miss-tally';
 import { WEB_APP_URL } from './links';
 import { PENDING_KEY, SignIn } from './sign-in';
 import { SyncStatus } from './sync-status';
@@ -65,7 +69,17 @@ const PART_LABELS: Record<PartOfDay, string> = {
  */
 @Component({
   selector: 'ext-popup',
-  imports: [DayRing, SignIn, SyncStatus, SettingsPanel, WeekPanel, CheckInJournal],
+  imports: [
+    DayRing,
+    SignIn,
+    SyncStatus,
+    SettingsPanel,
+    WeekPanel,
+    CheckInJournal,
+    MissNote,
+    MissTally,
+    RoutineIcon,
+  ],
   host: { '[class.in-panel]': 'inPanel' },
   templateUrl: './popup.html',
   styleUrl: './popup.css',
@@ -170,6 +184,12 @@ export class Popup {
 
   protected nextLink(chain: Chain): ChainLink | undefined {
     return chain.links.find((l) => l.isNext);
+  }
+
+  /** "yesterday", or "on Monday", for "What got in the way …?". */
+  protected whenLabel(date: string): string {
+    if (date === addDays(this.store.today(), -1)) return 'yesterday';
+    return `on ${fromDayKey(date).toLocaleDateString(undefined, { weekday: 'long' })}`;
   }
 
   protected toggle(chain: Chain): void {

@@ -105,9 +105,31 @@
   border-radius: 50%;
   background: var(--muted);
 }
+.anchor-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
 .anchor-text {
   flex: 1;
   min-width: 0;
+}
+/* The routine's why, under its anchor, as on Today. */
+.routine-why {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.35;
+}
+.row-icon {
+  color: var(--accent-ink);
 }
 .chain-line {
   height: 14px;
@@ -147,6 +169,24 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--amber-soft-ink);
+}
+.miss-note {
+  font-size: 13px;
+}
+/* The habit's why, with a small heart, as on Today. */
+.why-note {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+.why-note svg {
+  flex: none;
+  margin-top: 2px;
 }
 
 .actions {

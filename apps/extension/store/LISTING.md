@@ -25,7 +25,8 @@ and the Firefox summary. It matches the manifest's `description`.
 > • A small number on the icon shows how many habits are left today.
 > • Optional reminders at each routine's usual time, if something's still left.
 > • Open it in the side panel (the sidebar in Firefox) to keep today beside the page you're on, with this week's dots and a tiny journal for how each habit felt.
-> • Missed a day? There's no streak to lose. The 2-minute version moves to the front, so you don't miss twice.
+> • Your routine icons and your why, right beside the habit you're up to next.
+> • Missed a day? There's no streak to lose. The 2-minute version moves to the front, so you don't miss twice, and a small "What got in the way?" link lets you note why, to spot patterns.
 >
 > WORKS ON ITS OWN, OR WITH YOUR PHONE
 > No account needed. Pick a starter routine and go: your habits stay in this browser. If you already use AndThen at andthenhabits.com, sign in with your email (a 6-digit code, no password) and your routines stay in step with your phone and other devices.
@@ -68,7 +69,7 @@ and the Firefox summary. It matches the manifest's `description`.
 | `logo-300.png`                 | 300×300  | Edge "Extension Store logo"                           |
 | `../public/icons/icon-128.png` | 128×128  | Chrome "store icon" (it's also inside the zip)        |
 
-The screenshots are the real extension (version 1.0.0) with sample routines, set in a plain
+The screenshots are the real extension (version 1.1.0) with sample routines, set in a plain
 browser window. Remake them after a visible change to the popup.
 
 ## Privacy answers
