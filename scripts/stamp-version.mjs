@@ -26,6 +26,13 @@ function commit() {
   }
 }
 
+/**
+ * App store builds (Google Play, Apple) must not link to outside payments, so they set
+ * ANDTHEN_STORE_BUILD=1 and the tip link disappears. Works the same on Windows, macOS and Linux.
+ */
+const storeBuild =
+  process.env.ANDTHEN_STORE_BUILD === '1' || process.env.ANDTHEN_STORE_BUILD === 'true';
+
 const out = join(root, 'apps/web/src/app/about/version.generated.ts');
 writeFileSync(
   out,
@@ -33,5 +40,6 @@ writeFileSync(
 export const APP_VERSION = ${JSON.stringify(version)};
 export const BUILD_DATE = ${JSON.stringify(new Date().toISOString().slice(0, 10))};
 export const BUILD_COMMIT = ${JSON.stringify(commit())};
+export const STORE_BUILD = ${storeBuild};
 `,
 );

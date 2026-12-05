@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Copyright } from '../legal/copyright';
+import { showTipJar, TIP_JAR_URL } from '../about/support';
 import { BackButton } from '../shared/back-button';
 import { CASE_STUDY, CASE_STUDY_IMAGE_PATH, inlineSegments } from './case-study-content';
 
@@ -64,6 +65,12 @@ export class RichText {
           }
         </section>
       }
+      @if (tipJarUrl) {
+        <p class="tip">
+          AndThen is free, with no ads. If you'd like to support it,
+          <a [href]="tipJarUrl" target="_blank" rel="noopener">leave a tip on Ko-fi</a>.
+        </p>
+      }
       <app-copyright />
     </main>
   `,
@@ -71,6 +78,14 @@ export class RichText {
     .case-study {
       max-width: 860px;
       margin: 0 auto;
+    }
+    .tip {
+      margin-top: 24px;
+      color: var(--muted);
+    }
+    .tip a {
+      color: var(--accent-ink);
+      font-weight: 700;
     }
     section {
       display: flex;
@@ -132,4 +147,5 @@ export class RichText {
 export class CaseStudyPage {
   protected readonly study = CASE_STUDY;
   protected readonly imagePath = CASE_STUDY_IMAGE_PATH;
+  protected readonly tipJarUrl = showTipJar() ? TIP_JAR_URL : '';
 }

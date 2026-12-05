@@ -30,3 +30,11 @@ downloaded it, and "Updated to AndThen 1.1.0 · What's new" after reloading.
 When a feature changes, update its article in `apps/web/src/app/help/articles/` in the same PR.
 New articles go in `help-articles.ts` (title, summary, keywords) and `help.routes.ts`; the tests
 check that every article has a route, a body, and only links to articles that exist.
+
+## App store builds and the tip jar
+
+The website shows an optional tip link (Settings → About, the "Is AndThen free?" help article,
+and the case study) when `TIP_JAR_URL` in `apps/web/src/app/about/support.ts` is set. Google Play
+and the App Store don't allow links to outside payments, so build those with the tip link turned
+off. In PowerShell: `$env:ANDTHEN_STORE_BUILD = "1"; npm run build`. In bash:
+`ANDTHEN_STORE_BUILD=1 npm run build`.

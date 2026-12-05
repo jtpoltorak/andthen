@@ -21,6 +21,15 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.45.0',
+    date: '2026-12-05',
+    title: 'Free, with an optional tip jar.',
+    notes: [
+      'A new help article, Is AndThen free?, answers the question: yes, all of it, with no ads and nothing locked.',
+      'If AndThen helps you, you can now leave an optional tip on Ko-fi from Settings under About. A tip never unlocks anything.',
+    ],
+  },
+  {
     version: '1.44.0',
     date: '2026-12-05',
     title: 'The story behind AndThen.',

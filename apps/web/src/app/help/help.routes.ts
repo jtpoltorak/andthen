@@ -42,6 +42,7 @@ export const HELP_COMPONENTS: Record<HelpSlug, Type<unknown>> = {
   updates: questions.UpdatesHelp,
   'new-device': questions.NewDevice,
   contact: questions.ContactHelp,
+  free: questions.FreeHelp,
 };
 
 /** The pages inside the help frame: the help home, then one per article. */

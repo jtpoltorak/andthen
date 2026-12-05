@@ -4,6 +4,7 @@ import { Copyright } from '../legal/copyright';
 import { AppUpdates } from './app-updates';
 import { APP_VERSION, BUILD_COMMIT, BUILD_DATE } from './version.generated';
 import { releaseDay } from './release-day';
+import { showTipJar, TIP_JAR_URL } from './support';
 
 const RESULT_TEXT = {
   found: 'Downloading the new version…',
@@ -11,7 +12,7 @@ const RESULT_TEXT = {
   failed: "Couldn't check. Are you online?",
 } as const;
 
-/** Settings card: which version this is, what changed, and where to ask questions. */
+/** Settings card: which version this is, what changed, where to ask questions, and the optional tip link. */
 @Component({
   selector: 'app-about-card',
   imports: [RouterLink, Copyright],
@@ -47,6 +48,13 @@ const RESULT_TEXT = {
       Questions or ideas? Email
       <a href="mailto:hello@andthenhabits.com">hello&#64;andthenhabits.com</a>.
     </p>
+    @if (tipJarUrl) {
+      <p class="hint">
+        AndThen is free, with no ads. If it helps you,
+        <a [href]="tipJarUrl" target="_blank" rel="noopener">leave a tip</a>. It's optional and
+        never unlocks anything.
+      </p>
+    }
     <app-copyright />
   `,
   styles: `
@@ -98,6 +106,7 @@ export class AboutCard {
   protected readonly version = APP_VERSION;
   protected readonly built = releaseDay(BUILD_DATE);
   protected readonly commit = BUILD_COMMIT;
+  protected readonly tipJarUrl = showTipJar() ? TIP_JAR_URL : '';
   protected readonly checking = signal(false);
   protected readonly result = signal('');
 
