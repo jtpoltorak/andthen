@@ -5,8 +5,6 @@ to see today's routines and check off the next habit with Done, Did 2 min or Ski
 Anything that needs more room, like editing routines, Progress or Help, opens
 [andthenhabits.com](https://andthenhabits.com) in a tab.
 
-The plan and mockups are in the [extension plan](https://claude.ai/artifact/GpSvbUdhf3x7hXyF2Y7hc8).
-
 ## Build and try it
 
 ```sh
