@@ -1,3 +1,4 @@
+import { addDays } from '@andthen/core';
 import { TestBed } from '@angular/core/testing';
 import { HABIT_REPOSITORY, InMemoryHabitRepository } from '@web/data/habit-repository';
 import { HabitStore } from '@web/data/habit-store';
@@ -7,7 +8,7 @@ const buttonsByText = (root: HTMLElement, text: string) =>
   [...root.querySelectorAll('button')].filter((b) => b.textContent?.trim().startsWith(text));
 
 describe('Popup', () => {
-  async function setup(opts: { empty?: boolean } = {}) {
+  async function setup(opts: { empty?: boolean; startedYesterday?: boolean } = {}) {
     TestBed.configureTestingModule({
       imports: [Popup],
       providers: [{ provide: HABIT_REPOSITORY, useValue: new InMemoryHabitRepository() }],
@@ -15,12 +16,15 @@ describe('Popup', () => {
     const store = TestBed.inject(HabitStore);
     await store.load();
     if (!opts.empty) {
+      const now = new Date();
+      if (opts.startedYesterday) store.refreshDay(new Date(now.getTime() - 24 * 60 * 60 * 1000));
       const routine = await store.createChain({
         anchor: 'After I pour my coffee',
         habitName: 'Drink water',
         twoMinuteVersion: 'Take one sip of water',
       });
       await store.addLink(routine.id, 'Stretch', 'Touch my toes once');
+      store.refreshDay(now);
     }
     const fixture = TestBed.createComponent(Popup);
     await fixture.whenStable();
@@ -97,6 +101,37 @@ describe('Popup', () => {
     expect(buttonsByText(root, 'Turn on sync')).toHaveLength(1);
   });
 
+  it("shows the routine's icon and why, and the next habit's why, as on Today", async () => {
+    const { fixture, store, root } = await setup();
+    const routine = store.activeRoutines()[0];
+    const [water] = store.habitsOf(routine.id);
+    await store.updateRoutine(routine.id, { icon: 'swim', why: 'A calm start' });
+    await store.updateHabit(water.id, { why: 'More energy' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('.anchor app-routine-icon')).not.toBeNull();
+    expect(root.querySelector('.routine-why')?.textContent).toContain('“A calm start”');
+    expect(root.querySelector('.why-note')?.textContent).toContain('More energy');
+  });
+
+  it("notes what got in the way of yesterday's miss, only when asked", async () => {
+    const { fixture, store, root } = await setup({ startedYesterday: true });
+    const yesterday = addDays(store.today(), -1);
+    expect(root.textContent).toContain("Don't miss twice.");
+    expect(root.querySelector('app-miss-note form')).toBeNull();
+
+    buttonsByText(root, '+ What got in the way?')[0].click();
+    await fixture.whenStable();
+    expect(root.textContent).toContain('What got in the way yesterday?');
+    buttonsByText(root, 'Too busy')[0].click();
+    buttonsByText(root, 'Save')[0].click();
+    await fixture.whenStable();
+    expect(store.habitsOf(store.activeRoutines()[0].id)[0].misses).toEqual([
+      { date: yesterday, reason: 'busy' },
+    ]);
+    expect(root.textContent).toContain('Noted: Too busy');
+  });
+
   it('links to the full app', async () => {
     const { root } = await setup();
     const link = root.querySelector<HTMLAnchorElement>('.foot a');
@@ -126,6 +161,21 @@ describe('Popup', () => {
       expect(root.querySelector('.journal-habit')?.textContent).toContain('Drink water');
       const progress = [...root.querySelectorAll<HTMLAnchorElement>('.week a')].map((a) => a.href);
       expect(progress).toContain(WEB_APP_URL + '/progress');
+    });
+
+    it('adds up what got in the way this week, with a "make it easy" link to the app', async () => {
+      const { fixture, store, root } = await setup();
+      const routine = store.activeRoutines()[0];
+      const [water, stretch] = store.habitsOf(routine.id);
+      await store.noteMiss(water.id, store.today(), { reason: 'busy' });
+      await store.noteMiss(stretch.id, store.today(), { reason: 'busy' });
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const tally = root.querySelector('ext-miss-tally');
+      expect(tally?.textContent).toContain('Too busy · 2');
+      const plan = tally?.querySelector<HTMLAnchorElement>('a.plan');
+      expect(plan?.href).toBe(`${WEB_APP_URL}/routines/${routine.id}`);
+      expect(plan?.target).toBe('_blank');
     });
   });
 });

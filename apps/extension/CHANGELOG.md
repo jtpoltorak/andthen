@@ -1,5 +1,14 @@
 # AndThen extension: what's new
 
+## 1.1.0 (2026-12-05)
+
+Catching up with the app.
+
+- Routines show their icon, in the popup and the side panel, as on Today.
+- Your why shows where you need it: a routine's in small italics under its anchor, and a habit's with a small heart beside the habit you're up to next.
+- Missed a habit? A small "What got in the way?" link under the "don't miss twice" nudge lets you pick a reason with one tap, and add a few words if you like. It never pops up on its own.
+- In the side panel, This week adds up what got in the way, and when one reason keeps coming up, links to the app to add a "make it easy" note.
+
 ## 1.0.0 (for the stores)
 
 Ready for the Chrome Web Store, Edge Add-ons and Firefox Add-ons.

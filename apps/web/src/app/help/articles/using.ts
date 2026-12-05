@@ -869,6 +869,14 @@ export const EXTENSION_STORES: readonly { browser: string; store: string; url?: 
           Done, Did 2 min or Skip, just like on Today, and undo a tap for a few seconds afterwards.
         </li>
         <li>
+          <strong>Your routine icons and your why</strong> show as they do on Today: a routine's why
+          under its anchor, and a habit's beside the habit you're up to next.
+        </li>
+        <li>
+          <strong>After a miss</strong>, a small <em>What got in the way?</em> link under the nudge
+          lets you note a reason, just like on Today.
+        </li>
+        <li>
           <strong>A small number on the icon</strong> shows how many habits are left today. It goes
           away once everything's answered.
         </li>
@@ -879,8 +887,8 @@ export const EXTENSION_STORES: readonly { browser: string; store: string; url?: 
         </li>
         <li>
           <strong>The side panel</strong> (the sidebar in Firefox) keeps today open beside the page
-          you're on, with this week's dots and a tiny journal for each habit you've answered. Open
-          it with the panel button in the footer.
+          you're on, with this week's dots, what got in the way this week, and a tiny journal for
+          each habit you've answered. Open it with the panel button in the footer.
         </li>
       </ul>
       <p>

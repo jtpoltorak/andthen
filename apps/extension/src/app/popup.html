@@ -82,8 +82,19 @@
               (click)="toggle(chain)"
               [attr.aria-expanded]="true"
             >
-              <span class="anchor-dot" aria-hidden="true"></span>
-              <span class="anchor-text">{{ chain.routine.anchor }}</span>
+              @if (chain.routine.icon) {
+                <app-routine-icon class="anchor-icon" [icon]="chain.routine.icon" [size]="14" />
+              } @else {
+                <span class="anchor-dot" aria-hidden="true"></span>
+              }
+              <span class="anchor-text"
+                >{{ chain.routine.anchor }}
+                @if (chain.routine.why) {
+                  <span class="routine-why"
+                    ><span class="visually-hidden">Why: </span>“{{ chain.routine.why }}”</span
+                  >
+                }
+              </span>
               <span class="pill">{{ chain.doneCount }} of {{ chain.total }}</span>
             </button>
             <div class="chain-line" aria-hidden="true"></div>
@@ -100,6 +111,36 @@
                   <p class="nudge">Don't miss twice. The 2-minute version counts.</p>
                 } @else if (next.nudge === 'welcome-back') {
                   <p class="nudge">Welcome back. 2 minutes counts.</p>
+                }
+                @if (next.missedOn) {
+                  <app-miss-note
+                    class="miss-note"
+                    [habitId]="next.habit.id"
+                    [habitName]="next.habit.name"
+                    [date]="next.missedOn"
+                    [when]="whenLabel(next.missedOn)"
+                  />
+                }
+                <!-- The person's own reason, beside the habit they're up to, as on Today. -->
+                @if (next.habit.why) {
+                  <p class="why-note">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 19.5s-7.5-4.5-7.5-10A4 4 0 0 1 12 7a4 4 0 0 1 7.5 2.5c0 5.5-7.5 10-7.5 10z"
+                      />
+                    </svg>
+                    <span><span class="visually-hidden">Why: </span>{{ next.habit.why }}</span>
+                  </p>
                 }
               </div>
             </div>
@@ -136,6 +177,8 @@
                   <path d="M2.5 6.2 5 8.5l4.5-5" />
                 </svg>
               </span>
+            } @else if (chain.routine.icon) {
+              <app-routine-icon class="row-icon" [icon]="chain.routine.icon" />
             }
             <span class="row-text">{{ chain.routine.anchor }}</span>
             @if (chain.paused) {
@@ -162,6 +205,7 @@
       <app-week-panel class="week">
         <a [href]="webAppUrl + '/progress'" target="_blank" rel="noopener">See Progress ↗</a>
         <a [href]="webAppUrl + '/reflect'" target="_blank" rel="noopener">Reflect on your week ↗</a>
+        <ext-miss-tally />
       </app-week-panel>
 
       @if (answeredToday().length > 0) {

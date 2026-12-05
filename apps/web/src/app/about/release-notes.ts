@@ -21,6 +21,16 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.43.0',
+    date: '2026-12-05',
+    title: 'The browser extension catches up.',
+    notes: [
+      'Version 1.1.0 of the AndThen browser extension shows your routine icons, your why for each routine and habit, and the “What got in the way?” note after a miss, just like Today.',
+      'In the extension’s side panel, This week now adds up what got in the way, with a link to plan around it.',
+      'The browser extension help article covers what’s new.',
+    ],
+  },
+  {
     version: '1.42.0',
     date: '2026-11-17',
     title: '32 new routine icons.',

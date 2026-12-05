@@ -1,6 +1,6 @@
 {
   "name": "@andthen/extension",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "license": "UNLICENSED",
   "description": "The AndThen browser extension for Chrome, Edge and Firefox: Today in the toolbar.",
