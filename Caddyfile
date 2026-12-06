@@ -27,6 +27,13 @@
 		file_server
 	}
 
+	# Files under /.well-known (like assetlinks.json, which ties the Google Play app to this
+	# site) are served as they are. A missing one is a real 404, never the app's index.html.
+	handle /.well-known/* {
+		header Cache-Control "public, max-age=3600"
+		file_server
+	}
+
 	# Everything else (index.html, ngsw-worker.js, ngsw.json, icons, manifest) is
 	# rechecked on every visit, so service worker updates reach people promptly.
 	# Unknown paths like /routines get index.html and the Angular router takes over.
