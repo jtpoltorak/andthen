@@ -300,6 +300,15 @@ export const HELP_ARTICLES = [
     minutes: 1,
     related: ['backup', 'sync'],
   },
+  {
+    slug: 'delete-account',
+    part: 'using',
+    title: 'Delete your account',
+    summary: "Remove your sync account and the server's copy of your data.",
+    keywords: 'delete account remove erase data gdpr close android google play uninstall',
+    minutes: 1,
+    related: ['sync', 'start-over'],
+  },
 
   // Questions and fixes
   {

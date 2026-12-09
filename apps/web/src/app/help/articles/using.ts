@@ -1033,7 +1033,8 @@ export class SyncHelp {}
       <p>
         If sync is on, resetting also turns it off for this device. Your account and your other
         devices keep their copy. To remove the account's copy too, use
-        <strong>Delete account</strong>. See <a routerLink="/help/sync">Sync across devices</a>.
+        <strong>Delete account</strong>. See
+        <a routerLink="/help/delete-account">Delete your account</a>.
       </p>
       <p class="muted">
         Just want a fresh start with a habit? You don't need to reset. Remove it, or shrink it, in
@@ -1043,3 +1044,48 @@ export class SyncHelp {}
   `,
 })
 export class StartOverHelp {}
+
+@Component({
+  imports: [HelpArticle, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  selector: 'app-help-delete-account',
+  template: `
+    <app-help-article slug="delete-account">
+      <p class="lede">
+        You only have an AndThen account if you turned on sync. Deleting it is immediate, and you
+        can do it yourself, on the website or in the Android app.
+      </p>
+      <h2>Delete it in the app</h2>
+      <ol>
+        <li>
+          Open AndThen (the Android app, or andthenhabits.com in any browser) and sign in to sync if
+          you aren't already.
+        </li>
+        <li>Go to <a routerLink="/settings">Settings → Sync across devices</a>.</li>
+        <li>Tap <strong>Delete account…</strong> and confirm.</li>
+      </ol>
+      <h2>What gets deleted</h2>
+      <ul>
+        <li>Your email address.</li>
+        <li>The server's copy of your routines, habits, check-ins and weekly reflections.</li>
+        <li>The list of your signed-in devices. All of them are signed out.</li>
+      </ul>
+      <p>
+        It all goes straight away. Nothing is kept afterwards, apart from our hosting providers'
+        short-lived technical logs (see <a routerLink="/privacy">Privacy</a>).
+      </p>
+      <p>
+        What's already on each of your devices stays there, so you can keep using AndThen without an
+        account. To clear a device too, use <a routerLink="/help/start-over">Starting over</a>. Want
+        a copy first? Tap <strong>Download account data</strong> before deleting.
+      </p>
+      <h2>Can't open the app?</h2>
+      <p>
+        Email <a href="mailto:hello@andthenhabits.com">hello&#64;andthenhabits.com</a> from the
+        address you signed in with, and ask us to delete your account. We'll do it within 30 days
+        and reply when it's done.
+      </p>
+    </app-help-article>
+  `,
+})
+export class DeleteAccountHelp {}

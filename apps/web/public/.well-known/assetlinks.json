@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.andthenhabits.app",
+      "sha256_cert_fingerprints": [
+        "A0:3C:44:4E:B2:10:00:07:80:35:15:DB:41:90:C3:07:2F:A6:99:D5:11:F2:B4:A4:1B:07:6E:CD:FC:0F:B3:AD"
+      ]
+    }
+  }
+]

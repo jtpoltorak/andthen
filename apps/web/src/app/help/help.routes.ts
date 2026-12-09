@@ -37,6 +37,7 @@ export const HELP_COMPONENTS: Record<HelpSlug, Type<unknown>> = {
   backup: using.BackupHelp,
   sync: using.SyncHelp,
   'start-over': using.StartOverHelp,
+  'delete-account': using.DeleteAccountHelp,
   'where-data': questions.WhereData,
   'no-reminders': questions.NoReminders,
   updates: questions.UpdatesHelp,
