@@ -21,6 +21,16 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '1.46.0',
+    date: '2026-12-09',
+    title: 'Almost on Android.',
+    notes: [
+      'AndThen is getting ready for Google Play: the website now vouches for the Android app, so it opens full screen like any other app.',
+      'A new help article, Delete your account, walks through removing your sync account and everything the server keeps.',
+      'The Privacy Policy now covers the Android app.',
+    ],
+  },
+  {
     version: '1.45.1',
     date: '2026-12-05',
     title: 'Getting ready for Android.',

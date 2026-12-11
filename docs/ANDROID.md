@@ -9,27 +9,32 @@ Think of it as a picture frame: Play ships the frame, and the website is the pic
 
 ## Settings to use (PWABuilder → Package for stores → Android)
 
-Build the package at https://www.pwabuilder.com with `https://andthenhabits.com`. Keep these
+Build the package at https://www.pwabuilder.com with `https://andthenhabits.com`. If
+"Generate Package" fails with "Failed to fetch", try a private (InPrivate/incognito) window with
+no extensions; an extension blocked it the first time. If PWABuilder's service itself is down,
+Bubblewrap (`npx @bubblewrap/cli init --manifest=https://andthenhabits.com/manifest.webmanifest`)
+builds the same thing locally with the same values. Keep these
 values the same on every rebuild. The package ID can never change once the app is on Play.
 
-| Field                   | Value                                                             |
-| ----------------------- | ----------------------------------------------------------------- |
-| Package ID              | `com.andthenhabits.app`                                           |
-| App name                | `AndThen`                                                         |
-| Launcher name           | `AndThen`                                                         |
-| App version             | Shell version, e.g. `1.0.0` (separate from the website's version) |
-| App version code        | `1`, then +1 on every upload to Play                              |
-| Host                    | `andthenhabits.com`                                               |
-| Start URL               | `/?source=play` (the site hides the tip link when it sees this)   |
-| Theme color             | `#1E6B5C`                                                         |
-| Background color        | `#F5F5EF`                                                         |
-| Nav bar color           | `#F5F5EF`                                                         |
-| Display mode            | Standalone                                                        |
-| Notification delegation | On (reminders appear as Android notifications)                    |
-| Location delegation     | Off                                                               |
-| Google Play billing     | Off                                                               |
-| Fallback behavior       | Custom Tabs                                                       |
-| Signing key             | New (first time); afterwards "Use mine" with the saved keystore   |
+| Field                   | Value                                                                         |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| Package ID              | `com.andthenhabits.app`                                                       |
+| App name                | `AndThen`                                                                     |
+| Launcher name           | `AndThen`                                                                     |
+| App version             | Shell version, e.g. `1.0.0` (separate from the website's version)             |
+| App version code        | `1`, then +1 on every upload to Play                                          |
+| Host                    | `andthenhabits.com`                                                           |
+| Start URL               | `/?source=play` (the site hides the tip link when it sees this)               |
+| Theme color             | `#1E6B5C`                                                                     |
+| Background color        | `#F5F5EF`                                                                     |
+| Nav bar color           | `#F5F5EF`                                                                     |
+| Display mode            | Standalone                                                                    |
+| Notification delegation | On (reminders appear as Android notifications)                                |
+| Location delegation     | Off                                                                           |
+| Google Play billing     | Off                                                                           |
+| Fallback behavior       | Custom Tabs                                                                   |
+| Signing key             | New (first time); afterwards "Use mine" with the saved keystore               |
+| Key alias, passwords    | In `signing-key-info.txt` from the first build (kept in the password manager) |
 
 PWABuilder's zip holds the `.aab` to upload to Play, an `.apk` for testing on a phone, the
 signing keystore with its passwords, and a sample `assetlinks.json`.
@@ -50,6 +55,8 @@ fingerprints of:
    browser bar.
 
 The file lives at `apps/web/public/.well-known/assetlinks.json` and Caddy serves it as is.
+It holds the upload key's fingerprint (`A0:3C:…:B3:AD`, from the first build, 2026-12-09); add
+the app signing key's fingerprint next to it after the first upload to Play.
 Check it with Google's tester:
 `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://andthenhabits.com&relation=delegate_permission/common.handle_all_urls`
 

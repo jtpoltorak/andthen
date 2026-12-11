@@ -84,6 +84,21 @@ import { BackButton } from '../shared/back-button';
         what it stored in that browser.
       </p>
 
+      <h2>The Android app</h2>
+      <p>
+        The AndThen app on Google Play opens this same website in a full-screen window powered by
+        Chrome on your phone. It keeps your habits in Chrome's storage for andthenhabits.com, on
+        your phone, and with sync it sends and keeps the same things listed above. Reminders use
+        Android's notifications, which are off until you turn them on. The app has no ads, no
+        analytics and no tracking, and asks for no other permissions.
+      </p>
+      <p>
+        Because the habits live in Chrome's storage for the site, uninstalling the app may leave
+        them on the phone. To remove them, use <strong>Reset everything…</strong> in Settings first,
+        or clear andthenhabits.com in Chrome's site settings. To delete your sync account, see
+        <a routerLink="/help/delete-account">Delete your account</a>.
+      </p>
+
       <h2>Who helps run it</h2>
       <ul>
         <li>
@@ -147,7 +162,7 @@ import { BackButton } from '../shared/back-button';
       <h2>Questions</h2>
       <p>Email <a href="mailto:hello@andthenhabits.com">hello&#64;andthenhabits.com</a>.</p>
       <p>See also the <a routerLink="/terms">Terms of Use</a>.</p>
-      <p class="muted">Effective November 9, 2026.</p>
+      <p class="muted">Effective December 9, 2026.</p>
       <app-copyright />
     </main>
   `,
